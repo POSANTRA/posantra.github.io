@@ -6,16 +6,13 @@
 <title>POSANTRA — Innovation, intelligence, and digital solutions</title>
 <meta name="description" content="POSANTRA is an emerging technology initiative from Pune, India, building practical software across cybersecurity, AI, and digital content intelligence.">
 <meta name="theme-color" content="#070b12">
+<!-- LOGO FILENAME: if your file is not called logo.png, change it in the favicon, navbar, hero showcase and footer (search "logo.png"). -->
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   PALETTE — logo.png was not available when this file was built,
-   so these are placeholder brand colours. Swap --primary / --accent
-   (and their RGB triplets) to match your logo; everything inherits.
-   ============================================================ */
+/* PALETTE: placeholder colours. Replace --primary / --accent (and RGB triplets) with your logo's colours. */
 :root{
   --bg:#070b12; --surface:#0d1420; --surface2:#121b2b; --line:#1e2a3f;
   --text:#e8eef9; --muted:#8b9ab3;
@@ -32,10 +29,12 @@ body{background:var(--bg);color:var(--text);font:400 16px/1.65 var(--body);overf
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(520px circle at var(--mx) var(--my),rgba(var(--primary-rgb),.13),transparent 70%),
   linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/48px 48px,
-  linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/48px 48px}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/48px 48px;
+  animation:gridmove 24s linear infinite}
+@keyframes gridmove{to{background-position:0 0,48px 48px,48px 48px}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.3;
   background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.25) 3px 4px)}
-main,header,footer{position:relative;z-index:1}
+main,header,footer,nav{position:relative;z-index:1}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
@@ -45,82 +44,100 @@ h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:.6rem 0 1rem}
 section{padding:92px 0}
 .lead{color:var(--muted);max-width:640px}
 
-/* NAV */
-nav{position:sticky;top:0;z-index:50;background:rgba(7,11,18,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:18px;height:66px}
-.brand{display:flex;align-items:center;gap:10px;font:700 1.05rem var(--display);letter-spacing:.14em}
-/* SWAP LOGO: place logo.png next to index.html. Dark backing keeps contrast. */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,11,18,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:66px}
+.brand,.foot-brand{display:flex;align-items:center;gap:10px;font:700 1.05rem var(--display);letter-spacing:.14em}
 .brand img,.foot-brand img{height:34px;width:auto;padding:4px;border-radius:8px;background:#0b1220;border:1px solid var(--line)}
 .pill{display:inline-flex;align-items:center;gap:8px;font:500 .66rem var(--mono);letter-spacing:.1em;padding:5px 11px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--surface)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 10px var(--primary);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
 .links{display:flex;gap:24px;margin-left:auto;font-size:.9rem;color:var(--muted)}
 .links a{transition:color 260ms var(--ease)}.links a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font:500 .92rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:transform 260ms var(--ease),border-color 260ms var(--ease),box-shadow 260ms var(--ease)}
+.nav-cta{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;font:500 .92rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:transform 260ms var(--ease),border-color 260ms var(--ease),box-shadow 260ms var(--ease)}
 .btn:hover{transform:translateY(-2px);border-color:var(--primary)}
 .btn.primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#04070d;font-weight:600;border:0}
 .btn.primary:hover{box-shadow:0 8px 28px rgba(var(--primary-rgb),.3)}
-@media(max-width:860px){.links,.pill.hide{display:none}.nav .btn{margin-left:auto}}
+.btn.sm{padding:8px 14px;font-size:.84rem}
+@media(max-width:900px){.links,.pill.hide{display:none}.nav-cta{margin-left:auto}}
+@media(max-width:480px){.nav-cta .btn:not(.primary){display:none}}
 
-/* HERO */
-.hero{padding:84px 0 70px}
+.hero{padding:72px 0 64px}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(2.4rem,6.2vw,4.4rem);margin:16px 0 20px}
 .hero h1 span{background:linear-gradient(120deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{font-size:1.1rem}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .loc{margin-top:26px;color:var(--muted);font:.78rem var(--mono)}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
-.pipe{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.pipe-head{display:flex;justify-content:space-between;margin-bottom:16px}
-.stage{display:flex;align-items:center;gap:14px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:rgba(7,11,18,.6);transition:all 380ms var(--ease);opacity:.55}
-.stage.on{opacity:1;border-color:rgba(var(--primary-rgb),.6);box-shadow:0 0 0 1px rgba(var(--primary-rgb),.15),0 0 24px rgba(var(--primary-rgb),.12)}
-.stage i{font:500 .7rem var(--mono);color:var(--primary);font-style:normal;width:26px}
-.stage b{font:500 .95rem var(--display);display:block}.stage small{color:var(--muted);font-size:.8rem}
-.bar{height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
-.bar em{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent))}
-.stage.on .bar em{animation:fill 1.9s var(--ease) forwards}
-@keyframes fill{to{width:100%}}
-.pipe-foot{font:.7rem var(--mono);color:var(--muted);margin-top:6px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.showcase{order:-1}}
 
-/* PROBLEM → SOLUTION */
+.showcase{display:grid;place-items:center}
+.logo-stage{position:relative;width:min(380px,82vw);aspect-ratio:1;display:grid;place-items:center;animation:float 6s ease-in-out infinite}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 55%,rgba(var(--primary-rgb),.9),rgba(var(--accent-rgb),.9),transparent 90%);
+  -webkit-mask:radial-gradient(circle,transparent 62%,#000 63% 65%,transparent 66%);mask:radial-gradient(circle,transparent 62%,#000 63% 65%,transparent 66%);animation:spin 14s linear infinite}
+.ring.r2{inset:7%;animation-duration:22s;animation-direction:reverse;opacity:.55}
+.logo-frame{position:relative;width:62%;aspect-ratio:1;display:grid;place-items:center;border-radius:28%;background:radial-gradient(circle at 30% 20%,#121b2b,#0a101b);border:1px solid var(--line);
+  box-shadow:0 0 60px rgba(var(--primary-rgb),.22),0 0 120px rgba(var(--accent-rgb),.14);animation:glow 4.5s ease-in-out infinite}
+.logo-frame img{width:74%;height:74%;object-fit:contain;animation:scalepulse 4.5s ease-in-out infinite}
+.cap{margin-top:18px;text-align:center;font:.7rem var(--mono);letter-spacing:.14em;color:var(--muted)}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes scalepulse{50%{transform:scale(1.05)}}
+@keyframes glow{50%{box-shadow:0 0 80px rgba(var(--primary-rgb),.35),0 0 150px rgba(var(--accent-rgb),.22)}}
+
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px}
 .modes button{font:500 .8rem var(--mono);padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:all 260ms var(--ease)}
 .modes button[aria-pressed=true]{color:#04070d;background:var(--primary);border-color:var(--primary)}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media(max-width:760px){.cards{grid-template-columns:1fr}}
-.ps{position:relative;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:270px;padding:24px;border-radius:16px;background:var(--surface);border:1px solid rgba(var(--warn-rgb),.35);overflow:hidden;transition:border-color 380ms var(--ease),transform 380ms var(--ease),box-shadow 380ms var(--ease)}
+.ps{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:260px;padding:24px;border-radius:16px;background:var(--surface);border:1px solid rgba(var(--warn-rgb),.38);transition:border-color 260ms ease,box-shadow 260ms ease,transform 260ms ease}
 .ps:hover{transform:translateY(-3px)}
-.ps .badge{display:inline-block;font:500 .7rem var(--mono);letter-spacing:.08em;padding:4px 10px;border-radius:6px;color:var(--warn);background:rgba(var(--warn-rgb),.1);border:1px solid rgba(var(--warn-rgb),.35);transition:all 380ms var(--ease)}
+.ps.is-solution{border-color:rgba(var(--primary-rgb),.65);box-shadow:0 0 34px rgba(var(--primary-rgb),.12)}
+.view{display:none}
+.problem-view{display:block}
+.ps.is-solution .problem-view{display:none}
+.ps.is-solution .solution-view{display:block}
+.view{animation:viewin 260ms ease both}
+@keyframes viewin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.badge{display:inline-block;font:500 .7rem var(--mono);letter-spacing:.08em;padding:4px 10px;border-radius:6px}
+.problem-view .badge{color:var(--warn);background:rgba(var(--warn-rgb),.1);border:1px solid rgba(var(--warn-rgb),.35)}
+.solution-view .badge{color:var(--primary);background:rgba(var(--primary-rgb),.1);border:1px solid rgba(var(--primary-rgb),.5)}
 .ps h3{font-size:1.25rem;margin:16px 0 10px}
-.ps .face{transition:opacity 380ms var(--ease),transform 380ms var(--ease)}
-.ps .sol{position:absolute;left:24px;right:24px;top:70px;opacity:0;transform:translateY(16px);pointer-events:none}
-.ps .sol strong{display:block;font:700 1.15rem var(--display);color:var(--primary);margin-bottom:8px}
+.solution-view h3{color:var(--primary)}
 .ps p{color:var(--muted);font-size:.94rem}
-.ps .hint{position:absolute;left:24px;bottom:18px;font:.68rem var(--mono);color:var(--muted)}
-.ps.solved{border-color:rgba(var(--primary-rgb),.6);box-shadow:0 0 34px rgba(var(--primary-rgb),.12)}
-.ps.solved .badge{color:var(--primary);background:rgba(var(--primary-rgb),.1);border-color:rgba(var(--primary-rgb),.5)}
-.ps.solved .face{opacity:0;transform:translateY(-12px)}
-.ps.solved .sol{opacity:1;transform:none}
-.ps.locked::after{content:"LOCKED";position:absolute;right:16px;top:20px;font:.62rem var(--mono);color:var(--muted);letter-spacing:.12em}
+.status{display:block;margin-top:18px;font:.66rem var(--mono);letter-spacing:.06em;color:var(--muted)}
 
-/* VERIQ */
 .veriq{border:1px solid var(--line);border-radius:22px;padding:clamp(24px,5vw,52px);background:linear-gradient(135deg,rgba(var(--primary-rgb),.07),rgba(var(--accent-rgb),.07) 60%,transparent),var(--surface)}
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:30px 0}
 .cell,.card{padding:20px;border:1px solid var(--line);border-radius:14px;background:rgba(7,11,18,.55);transition:transform 320ms var(--ease),border-color 320ms var(--ease)}
 .cell:hover,.card:hover{transform:translateY(-3px);border-color:rgba(var(--primary-rgb),.5)}
 .cell h3,.card h3{font-size:1.05rem;margin:8px 0 6px}.cell p,.card p{color:var(--muted);font-size:.9rem}
 .note{font:.75rem var(--mono);color:var(--muted);margin-top:16px}
-
-/* FOCUS / ABOUT / FOOTER */
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 @media(max-width:800px){.about{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.copied{font:500 .72rem var(--mono);color:#04070d;background:var(--primary);padding:4px 10px;border-radius:99px;opacity:0;transform:translateY(4px);transition:all 260ms ease}
+.copied.show{opacity:1;transform:none}
+
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:.88rem}
 .foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
-.foot-brand{display:flex;align-items:center;gap:10px;color:var(--text);font:700 1rem var(--display);letter-spacing:.14em}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px}
+.foot-links a,.foot-links button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;transition:color 260ms ease}
+.foot-links a:hover,.foot-links button:hover{color:var(--text)}
 
-/* REVEAL */
+dialog{margin:auto;width:min(480px,92vw);padding:26px;border-radius:18px;border:1px solid var(--line);background:var(--surface2);color:var(--text);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(3,6,12,.72);backdrop-filter:blur(4px)}
+dialog[open]{animation:viewin 260ms ease}
+dialog h3{font-size:1.35rem;margin:6px 0 6px}
+dialog .x{position:absolute;right:14px;top:12px;background:none;border:0;color:var(--muted);font-size:1.5rem;cursor:pointer}
+label{display:block;font:.72rem var(--mono);letter-spacing:.08em;color:var(--muted);margin:14px 0 6px;text-transform:uppercase}
+input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--primary);border-color:transparent}
+textarea{min-height:96px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hint{font:.7rem var(--mono);color:var(--muted);margin-top:14px}
+
 .rv{opacity:0;transform:translateY(22px);transition:opacity 380ms var(--ease),transform 380ms var(--ease);transition-delay:calc(var(--i,0)*70ms)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
@@ -130,14 +147,17 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
 
 <nav><div class="wrap nav">
   <a class="brand" href="#top" aria-label="POSANTRA home">
-    <!-- SWAP LOGO: upload your file as logo.png beside this index.html -->
     <img src="logo.png" alt="POSANTRA Logo">POSANTRA
   </a>
   <span class="pill hide"><span class="dot"></span>SYSTEMS • EARLY ACCESS</span>
   <div class="links">
-    <a href="#architecture">Architecture</a><a href="#problem-solution">Problem → Solution</a><a href="#veriq">VERIQ</a><a href="#contact">Contact</a>
+    <a href="#problem-solution">Problem → Solution</a><a href="#veriq">VERIQ</a><a href="#focus">Focus</a><a href="#contact">Contact</a>
   </div>
-  <a class="btn primary" href="#contact">Get in touch</a>
+  <div class="nav-cta">
+    <button class="btn sm" type="button" data-open-modal>Contact</button>
+    <!-- VERIQ URL is set from CONFIG in the script at the bottom of this file -->
+    <a class="btn sm primary veriq-link" href="YOUR_VERIQ_URL_HERE" target="_blank" rel="noopener noreferrer">Open VERIQ</a>
+  </div>
 </div></nav>
 
 <header id="top" class="hero"><div class="wrap hero-grid">
@@ -146,18 +166,22 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     <h1 class="rv" style="--i:1">Innovation, <span>intelligence</span>, and digital solutions.</h1>
     <p class="lead rv" style="--i:2">POSANTRA is an emerging technology initiative building practical software across cybersecurity, artificial intelligence, and digital content intelligence.</p>
     <div class="cta rv" style="--i:3">
-      <a class="btn primary" href="#problem-solution">Inspect Problem → Solution</a>
-      <a class="btn" href="#veriq">Launch VERIQ Overview</a>
+      <a class="btn primary veriq-link" href="YOUR_VERIQ_URL_HERE" target="_blank" rel="noopener noreferrer">Launch VERIQ ↗</a>
+      <a class="btn" href="#problem-solution">Inspect Problem → Solution</a>
     </div>
     <p class="loc rv" style="--i:4">// Pune, Maharashtra, India</p>
   </div>
-  <div class="pipe rv" id="architecture" style="--i:2" aria-label="Illustrative verification pipeline">
-    <div class="pipe-head"><span class="mono">Verification pipeline</span><span class="pill"><span class="dot"></span>ILLUSTRATIVE</span></div>
-    <div class="stage"><i>01</i><div style="flex:1"><b>Ingest</b><small>Image, URL, or claim</small><div class="bar"><em></em></div></div></div>
-    <div class="stage"><i>02</i><div style="flex:1"><b>Inspect</b><small>Metadata, provenance, link signals</small><div class="bar"><em></em></div></div></div>
-    <div class="stage"><i>03</i><div style="flex:1"><b>Correlate</b><small>Combine signals into context</small><div class="bar"><em></em></div></div></div>
-    <div class="stage"><i>04</i><div style="flex:1"><b>Report</b><small>Clear, structured findings</small><div class="bar"><em></em></div></div></div>
-    <div class="pipe-foot">// conceptual flow — not live data</div>
+  <div class="showcase rv" style="--i:2">
+    <div>
+      <div class="logo-stage">
+        <div class="ring"></div><div class="ring r2"></div>
+        <div class="logo-frame">
+          <!-- LOGO SHOWCASE: change "logo.png" here if your filename differs -->
+          <img src="logo.png" alt="POSANTRA Logo">
+        </div>
+      </div>
+      <p class="cap">POSANTRA // INTELLIGENCE ENGINEERING</p>
+    </div>
   </div>
 </div></header>
 
@@ -172,30 +196,67 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     <button type="button" data-mode="solutions" aria-pressed="false">Reveal All Solutions</button>
   </div>
   <div class="cards" id="cards">
+
     <button class="ps rv" type="button" aria-pressed="false">
-      <span class="badge">[PROBLEM]</span>
-      <div class="face"><h3>Synthetic &amp; Manipulated Media</h3><p>Altered visuals and AI-generated images spread fast online without clear origin or integrity context.</p></div>
-      <div class="sol"><strong>VERIQ Image Investigation</strong><p>Inspects metadata, provenance clues, and visual signals to surface verification context.</p></div>
-      <span class="hint">HOVER OR TAP TO REVEAL</span>
+      <div class="view problem-view">
+        <span class="badge">[PROBLEM]</span>
+        <h3>Synthetic &amp; Manipulated Media</h3>
+        <p>Altered visuals and AI-generated images spread fast online without clear origin or integrity context.</p>
+        <span class="status">[PROBLEM — CLICK OR HOVER FOR SOLUTION]</span>
+      </div>
+      <div class="view solution-view">
+        <span class="badge">[POSANTRA SOLUTION]</span>
+        <h3>VERIQ Image Investigation</h3>
+        <p>Inspects metadata, provenance clues, and visual signals to surface verification context.</p>
+        <span class="status js-status">[POSANTRA SOLUTION ACTIVE — CLICK TO RESET]</span>
+      </div>
     </button>
+
     <button class="ps rv" type="button" aria-pressed="false" style="--i:1">
-      <span class="badge">[PROBLEM]</span>
-      <div class="face"><h3>Unverified Links &amp; Risky Endpoints</h3><p>Users open suspicious URLs and act on unverified claims without checking domain and link signals.</p></div>
-      <div class="sol"><strong>VERIQ URL &amp; Content Analysis</strong><p>Evaluates link indicators and structures digital information checks clearly.</p></div>
-      <span class="hint">HOVER OR TAP TO REVEAL</span>
+      <div class="view problem-view">
+        <span class="badge">[PROBLEM]</span>
+        <h3>Unverified Links &amp; Risky Endpoints</h3>
+        <p>Users open suspicious URLs and act on unverified claims without checking domain and link signals.</p>
+        <span class="status">[PROBLEM — CLICK OR HOVER FOR SOLUTION]</span>
+      </div>
+      <div class="view solution-view">
+        <span class="badge">[POSANTRA SOLUTION]</span>
+        <h3>VERIQ URL &amp; Content Analysis</h3>
+        <p>Evaluates link indicators and structures digital information checks clearly.</p>
+        <span class="status js-status">[POSANTRA SOLUTION ACTIVE — CLICK TO RESET]</span>
+      </div>
     </button>
+
     <button class="ps rv" type="button" aria-pressed="false" style="--i:2">
-      <span class="badge">[PROBLEM]</span>
-      <div class="face"><h3>Fragmented Investigation Workflows</h3><p>Checking content authenticity often forces users across disconnected tabs, manual steps, and guesswork.</p></div>
-      <div class="sol"><strong>Unified Digital Content Intelligence</strong><p>Consolidates media and information verification into a focused workflow.</p></div>
-      <span class="hint">HOVER OR TAP TO REVEAL</span>
+      <div class="view problem-view">
+        <span class="badge">[PROBLEM]</span>
+        <h3>Fragmented Investigation Workflows</h3>
+        <p>Checking content authenticity often forces users across disconnected tabs, manual steps, and guesswork.</p>
+        <span class="status">[PROBLEM — CLICK OR HOVER FOR SOLUTION]</span>
+      </div>
+      <div class="view solution-view">
+        <span class="badge">[POSANTRA SOLUTION]</span>
+        <h3>Unified Digital Content Intelligence</h3>
+        <p>Consolidates media and information verification into a focused workflow.</p>
+        <span class="status js-status">[POSANTRA SOLUTION ACTIVE — CLICK TO RESET]</span>
+      </div>
     </button>
+
     <button class="ps rv" type="button" aria-pressed="false" style="--i:3">
-      <span class="badge">[PROBLEM]</span>
-      <div class="face"><h3>Opaque Security &amp; AI Tooling</h3><p>Many security and AI tools bury signals behind heavy jargon or overly complex interfaces.</p></div>
-      <div class="sol"><strong>Accessible Intelligence Engineering</strong><p>POSANTRA presents clear, structured signals built for real-world clarity.</p></div>
-      <span class="hint">HOVER OR TAP TO REVEAL</span>
+      <div class="view problem-view">
+        <span class="badge">[PROBLEM]</span>
+        <h3>Opaque Security &amp; AI Tooling</h3>
+        <p>Many security and AI tools bury signals behind heavy jargon or overly complex interfaces.</p>
+        <span class="status">[PROBLEM — CLICK OR HOVER FOR SOLUTION]</span>
+      </div>
+      <div class="view solution-view">
+        <span class="badge">[POSANTRA SOLUTION]</span>
+        <h3>Accessible Intelligence Engineering</h3>
+        <p>POSANTRA presents clear, structured signals built for real-world clarity.</p>
+        <span class="status js-status">[POSANTRA SOLUTION ACTIVE — CLICK TO RESET]</span>
+      </div>
     </button>
+
   </div>
 </div></section>
 
@@ -207,11 +268,13 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
     <div class="grid4">
       <div class="cell"><span class="mono">01</span><h3>Image Investigation</h3><p>Examines metadata, provenance clues, and visual signals.</p></div>
       <div class="cell"><span class="mono">02</span><h3>URL Analysis</h3><p>Evaluates domain and link indicators before you click through.</p></div>
-      <div class="cell"><span class="mono">03</span><h3>AI Content Awareness</h3><p>Surfaces context around AI-generated and altered content.</p></div>
+      <div class="cell"><span class="mono">03</span><h3>AI-Generated Content Awareness</h3><p>Surfaces context around AI-generated and altered content.</p></div>
       <div class="cell"><span class="mono">04</span><h3>Digital Information Verification</h3><p>Structures checks so findings are easy to read and act on.</p></div>
     </div>
-    <!-- SWAP EMAIL: replace YOUR_EMAIL_HERE below -->
-    <a class="btn primary" href="mailto:YOUR_EMAIL_HERE?subject=VERIQ%20Early%20Access">Request Early Access / Test VERIQ</a>
+    <div class="row">
+      <a class="btn primary veriq-link" href="YOUR_VERIQ_URL_HERE" target="_blank" rel="noopener noreferrer">Open VERIQ ↗</a>
+      <button class="btn" type="button" data-open-modal>Request Early Access</button>
+    </div>
     <p class="note">// Early access: features and availability are evolving.</p>
   </div>
 </div></section>
@@ -235,56 +298,118 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-s
   <div class="card rv" style="--i:1">
     <span class="mono">Contact</span>
     <h3>Let’s talk</h3>
-    <p style="margin-bottom:16px">Questions, collaboration, or VERIQ early access: email us directly.</p>
-    <!-- SWAP EMAIL: replace YOUR_EMAIL_HERE (twice) -->
-    <a class="btn primary" href="mailto:YOUR_EMAIL_HERE">YOUR_EMAIL_HERE</a>
+    <p style="margin-bottom:16px">Questions, collaboration, or VERIQ early access. Use the form, or copy our email.</p>
+    <div class="row">
+      <button class="btn primary" type="button" data-open-modal>Contact &amp; Early Access</button>
+      <button class="btn js-copy" type="button">Copy Email</button>
+      <span class="copied" role="status" aria-live="polite">Copied!</span>
+    </div>
+    <p class="hint js-email-text"></p>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap foot">
   <span class="foot-brand"><img src="logo.png" alt="POSANTRA Logo">POSANTRA</span>
+  <div class="foot-links">
+    <a class="veriq-link" href="YOUR_VERIQ_URL_HERE" target="_blank" rel="noopener noreferrer">VERIQ</a>
+    <button type="button" data-open-modal>Contact</button>
+    <button type="button" class="js-copy-foot">Copy Email</button>
+  </div>
   <span>© 2026 POSANTRA • Pune, Maharashtra, India</span>
 </div></footer>
 
+<dialog id="modal" aria-labelledby="mtitle">
+  <button class="x" type="button" aria-label="Close" data-close-modal>×</button>
+  <span class="mono">Contact // VERIQ early access</span>
+  <h3 id="mtitle">Get in touch</h3>
+  <p class="lead" style="font-size:.9rem">Fill this in, then send via Gmail or your mail app. No server involved.</p>
+  <form id="cform" novalidate>
+    <label for="f-name">Your name</label><input id="f-name" autocomplete="name">
+    <label for="f-email">Your email</label><input id="f-email" type="email" autocomplete="email">
+    <label for="f-msg">Message</label><textarea id="f-msg">I’d like early access to VERIQ.</textarea>
+    <div class="actions">
+      <a class="btn primary" id="gmail" href="https://mail.google.com/mail/?view=cm&to=YOUR_EMAIL_HERE&su=VERIQ%20Access" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+      <a class="btn" id="mailto" href="mailto:YOUR_EMAIL_HERE?subject=VERIQ%20Access">Send via Mail App</a>
+      <button class="btn js-copy" type="button">Copy Email</button>
+      <span class="copied" role="status" aria-live="polite">Copied!</span>
+    </div>
+    <p class="hint">Mail app not opening? Use Gmail or Copy Email.</p>
+  </form>
+</dialog>
+
 <script>
 (()=>{
-  const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Cursor-reactive glow
-  addEventListener('pointermove',e=>{root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px')},{passive:true});
-  // Scroll reveal
-  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
-  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-  // Hero pipeline cycle
-  const stages=[...document.querySelectorAll('.stage')];let s=0;
-  const tick=()=>{stages.forEach((el,i)=>{el.classList.remove('on');if(i===s){void el.offsetWidth;el.classList.add('on')}});s=(s+1)%stages.length};
-  tick();if(!reduce)setInterval(tick,2000);
-  // Problem → Solution engine
-  const cards=[...document.querySelectorAll('.ps')],btns=[...document.querySelectorAll('[data-mode]')];
-  let mode='interactive';
-  const set=(c,on,lock)=>{
-    c.classList.toggle('solved',on);c.classList.toggle('locked',!!lock&&on);
-    c.querySelector('.badge').textContent=on?'[POSANTRA SOLUTION]':'[PROBLEM]';
-    c.setAttribute('aria-pressed',on&&lock?'true':'false');
+  /* ============ CONFIG: EDIT THESE TWO VALUES ONLY ============ */
+  const CONFIG={
+    VERIQ_URL:"YOUR_VERIQ_URL_HERE",   // <- your live VERIQ URL
+    EMAIL:"YOUR_EMAIL_HERE"            // <- your contact email
   };
-  const apply=()=>cards.forEach(c=>{
-    if(mode==='problems')set(c,false);
-    else if(mode==='solutions')set(c,true,true);
-    else set(c,c.dataset.lock==='1',c.dataset.lock==='1');
-  });
+  /* ============================================================ */
+
+  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const canHover=matchMedia('(hover: hover)').matches;
+
+  $$('.veriq-link').forEach(a=>a.href=CONFIG.VERIQ_URL);
+  $$('.js-email-text').forEach(p=>p.textContent=CONFIG.EMAIL);
+
+  addEventListener('pointermove',e=>{const r=document.documentElement.style;r.setProperty('--mx',e.clientX+'px');r.setProperty('--my',e.clientY+'px')},{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+  $$('.rv').forEach(el=>io.observe(el));
+
+  const cards=$$('.ps');let mode='interactive';
+  const render=c=>{
+    const on=c.classList.contains('is-solution'),locked=c.dataset.locked==='1';
+    c.setAttribute('aria-pressed',on&&locked?'true':'false');
+    const st=$('.js-status',c);
+    if(st)st.textContent=locked||mode==='solutions'?'[POSANTRA SOLUTION ACTIVE — CLICK TO RESET]':'[POSANTRA SOLUTION ACTIVE — CLICK TO LOCK]';
+  };
+  const setSol=(c,on,lock)=>{c.classList.toggle('is-solution',on);c.dataset.locked=on&&lock?'1':'0';render(c)};
   cards.forEach(c=>{
-    c.addEventListener('pointerenter',e=>{if(mode==='interactive'&&e.pointerType==='mouse'&&c.dataset.lock!=='1')set(c,true,false)});
-    c.addEventListener('pointerleave',e=>{if(mode==='interactive'&&e.pointerType==='mouse'&&c.dataset.lock!=='1')set(c,false)});
+    c.dataset.locked='0';
+    c.addEventListener('mouseenter',()=>{if(mode==='interactive'&&canHover&&c.dataset.locked!=='1')setSol(c,true,false)});
+    c.addEventListener('mouseleave',()=>{if(mode==='interactive'&&canHover&&c.dataset.locked!=='1')setSol(c,false,false)});
     c.addEventListener('click',()=>{
       if(mode!=='interactive')return;
-      c.dataset.lock=c.dataset.lock==='1'?'0':'1';
-      set(c,c.dataset.lock==='1',c.dataset.lock==='1');
+      if(c.dataset.locked==='1')setSol(c,false,false);
+      else setSol(c,true,true);
     });
   });
-  btns.forEach(b=>b.addEventListener('click',()=>{
-    mode=b.dataset.mode;cards.forEach(c=>c.dataset.lock='0');
-    btns.forEach(x=>x.setAttribute('aria-pressed',x===b));apply();
+  $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+    mode=b.dataset.mode;
+    $$('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    cards.forEach(c=>setSol(c,mode==='solutions',mode==='solutions'));
   }));
+
+  const copyText=async t=>{
+    try{await navigator.clipboard.writeText(t);return true}catch(e){
+      try{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(_){return false}
+    }
+  };
+  const flash=btn=>{
+    const badge=btn.parentElement&&$('.copied',btn.parentElement);
+    if(badge){badge.classList.add('show');setTimeout(()=>badge.classList.remove('show'),1800)}
+    else{const o=btn.textContent;btn.textContent='Copied!';setTimeout(()=>btn.textContent=o,1800)}
+  };
+  [...$$('.js-copy'),...$$('.js-copy-foot')].forEach(b=>b.addEventListener('click',async()=>{
+    const ok=await copyText(CONFIG.EMAIL);
+    if(ok)flash(b);else prompt('Copy this email address:',CONFIG.EMAIL);
+  }));
+
+  const modal=$('#modal');
+  const updateLinks=()=>{
+    const n=$('#f-name').value.trim(),m=$('#f-email').value.trim(),msg=$('#f-msg').value.trim();
+    const body=`${msg}\n\n— ${n||'Name'}${m?' ('+m+')':''}`;
+    const q=encodeURIComponent;
+    $('#gmail').href=`https://mail.google.com/mail/?view=cm&to=${q(CONFIG.EMAIL)}&su=${q('VERIQ Access')}&body=${q(body)}`;
+    $('#mailto').href=`mailto:${CONFIG.EMAIL}?subject=${q('VERIQ Access')}&body=${q(body)}`;
+  };
+  $$('[data-open-modal]').forEach(b=>b.addEventListener('click',()=>{updateLinks();modal.showModal?modal.showModal():modal.setAttribute('open','')}));
+  $$('[data-close-modal]').forEach(b=>b.addEventListener('click',()=>modal.close()));
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+  $('#cform').addEventListener('input',updateLinks);
+  $('#cform').addEventListener('submit',e=>{e.preventDefault();updateLinks();location.href=$('#mailto').href});
+  updateLinks();
 })();
 </script>
 </body>
